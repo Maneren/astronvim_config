@@ -1,5 +1,4 @@
 return {
-  capabilities = { positionEncodings = "utf-8" },
   cmd = {
     "clangd",
     "--completion-style=bundled",
