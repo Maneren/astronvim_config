@@ -76,17 +76,31 @@ return {
       })
 
       local get_package = require("mason-registry").get_package
+      local mason_bin = vim.fs.normalize(require("mason.settings").current.install_root_dir .. "/bin")
 
-      -- Remove binaries that are already installed to prevent duplicate install
-      -- with system packages
+      -- Remove binaries that are already installed outside Mason to prevent
+      -- duplicate installs with system packages
       local installed_servers = {}
       for i = #opts.ensure_installed, 1, -1 do
         local name = opts.ensure_installed[i]
         local spec = get_package(name).spec
+        local local_install = type(spec.bin) == "table" and not vim.tbl_isempty(spec.bin)
+        if local_install then
+          for bin in pairs(spec.bin) do
+            local path = vim.fn.exepath(bin)
+            if path == "" or vim.fs.dirname(vim.fs.normalize(path)) == mason_bin then
+              local_install = false
+              break
+            end
+          end
+        end
 
-        if vim.iter(spec.bin):all(function(k, _) return vim.fn.executable(k) == 1 end) then
+        if local_install then
           table.remove(opts.ensure_installed, i)
-          installed_servers[#installed_servers + 1] = name
+          local server = spec.neovim and spec.neovim.lspconfig
+          if server then
+            installed_servers[#installed_servers + 1] = server
+          end
         end
       end
 
@@ -94,9 +108,9 @@ return {
       -- its config without the plugin's `filetypes`, etc. Wait until it's
       -- loaded.
       require("astrocore").on_load("nvim-lspconfig", function()
-        for _, name in ipairs(installed_servers) do
-          if vim.lsp.config[name] then
-            require("astrolsp").lsp_setup(name)
+        for _, server in ipairs(installed_servers) do
+          if vim.lsp.config[server] then
+            require("astrolsp").lsp_setup(server)
           end
         end
       end)
