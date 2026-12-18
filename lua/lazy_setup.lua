@@ -7,7 +7,6 @@ local spec = {
     opts = {
       mapleader = " ",
       maplocalleader = ",",
-      pin_plugins = nil,
     },
   },
   { import = "community" },

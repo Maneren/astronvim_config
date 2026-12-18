@@ -151,14 +151,4 @@ return {
       },
     }
   end,
-  specs = {
-    {
-      "nvim-treesitter/nvim-treesitter",
-      opts = {
-        treesitter = {
-          ensure_installed = { "html", "markdown", "markdown_inline", "latex" },
-        },
-      },
-    },
-  },
 }
