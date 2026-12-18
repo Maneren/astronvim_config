@@ -8,8 +8,7 @@ return {
       sentenceCacheSize = 5000,
       additionalRules = {
         enablePickyRules = true,
-        motherTongue = "en",
-        languageModel = "~/.local/share/ngrams/",
+        motherTongue = "cs",
       },
     },
   },
