@@ -33,8 +33,7 @@ return {
       end,
     }
 
-    -- prettier filetypes
-    vim.tbl_map(function(ft) opts.formatters_by_ft[ft] = { "prettierd" } end, {
+    for _, ft in ipairs {
       "javascript",
       "javascriptreact",
       "typescript",
@@ -51,22 +50,26 @@ return {
       "handlebars",
       "php",
       "twig",
-    })
-    vim.tbl_map(
-      function(ft) opts.formatters_by_ft[ft] = { "fixjson", "prettierd", "prettier", stop_after_first = true } end,
-      {
-        "json",
-        "jsonc",
-        "json5",
-      }
-    )
+    } do
+      opts.formatters_by_ft[ft] = { "prettierd" }
+    end
 
-    vim.tbl_map(function(ft) opts.formatters_by_ft[ft] = { "clang-format" } end, {
+    for _, ft in ipairs {
+      "json",
+      "jsonc",
+      "json5",
+    } do
+      opts.formatters_by_ft[ft] = { "fixjson", "prettierd" }
+    end
+
+    for _, ft in ipairs {
       "c",
       "cpp",
       "cuda",
       "objc",
       "objcpp",
-    })
+    } do
+      opts.formatters_by_ft[ft] = { "clang-format" }
+    end
   end,
 }
